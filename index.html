@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox完全指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #2980b9;
+            margin: 30px 0 15px 0;
+            font-size: 1.3em;
+        }
+        
+        .demo-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .flex-demo {
+            border: 2px solid #3498db;
+            background: #ecf0f1;
+            margin: 10px 0;
+            min-height: 80px;
+            position: relative;
+        }
+        
+        .flex-item {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 15px;
+            margin: 5px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            min-width: 60px;
+            position: relative;
+        }
+        
+        .flex-item.item1 { background: linear-gradient(135deg, #fd79a8, #e84393); }
+        .flex-item.item2 { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+        .flex-item.item3 { background: linear-gradient(135deg, #00b894, #00cec9); }
+        .flex-item.item4 { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .flex-item.item5 { background: linear-gradient(135deg, #fd79a8, #fdcb6e); }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: attr(data-lang);
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: #4299e1;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .property { color: #9f7efe; }
+        .value { color: #68d391; }
+        .comment { color: #a0aec0; font-style: italic; }
+        
+        .interactive-demo {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .control-group label {
+            font-weight: bold;
+            color: #2d3748;
+            font-size: 0.9em;
+        }
+        
+        select, input {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #4299e1;
+        }
+        
+        .flex-property-demo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .flex-property-demo h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .explanation-box {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .demo-button {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(116, 185, 255, 0.3);
+        }
+        
+        .visual-demo {
+            display: flex;
+            min-height: 120px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Flexbox 完全指南</h1>
+        
+        <h2>1. Flex容器属性 (Container Properties)</h2>
+        
+        <h3>display: flex</h3>
+        <div class="explanation-box">
+            <strong>作用：</strong>定义一个flex容器，使其直接子元素成为flex项目
+        </div>
+        
+        <div class="code-block" data-lang="CSS">
+.container {
+    <span class="property">display</span>: <span class="value">flex</span>; <span class="comment">/* 或 inline-flex */</span>
+}
+        </div>
+        
+        <h3>flex-direction（主轴方向）</h3>
+        <div class="demo-container">
+            <div class="controls">
+                <div class="control-group">
+                    <label>flex-direction:</label>
+                    <select id="flexDirection">
+                        <option value="row">row (默认)</option>
+                        <option value="row-reverse">row-reverse</option>
+                        <option value="column">column</option>
+                        <option value="column-reverse">column-reverse</option>
+                    </select>
+                </div>
+            </div>
+            <div class="visual-demo" id="directionDemo">
+                <div class="flex-item item1">1</div>
+                <div class="flex-item item2">2</div>
+                <div class="flex-item item3">3</div>
+            </div>
+        </div>
+        
+        <h3>justify-content（主轴对齐）</h3>
+        <div class="demo-container">
+            <div class="controls">
+                <div class="control-group">
+                    <label>justify-content:</label>
+                    <select id="justifyContent">
+                        <option value="flex-start">flex-start (默认)</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="center">center</option>
+                        <option value="space-between">space-between</option>
+                        <option value="space-around">space-around</option>
+                        <option value="space-evenly">space-evenly</option>
+                    </select>
+                </div>
+            </div>
+            <div class="visual-demo" id="justifyDemo">
+                <div class="flex-item item1">1</div>
+                <div class="flex-item item2">2</div>
+                <div class="flex-item item3">3</div>
+            </div>
+        </div>
+        
+        <h3>align-items（交叉轴对齐）</h3>
+        <div class="demo-container">
+            <div class="controls">
+                <div class="control-group">
+                    <label>align-items:</label>
+                    <select id="alignItems">
+                        <option value="stretch">stretch (默认)</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="center">center</option>
+                        <option value="baseline">baseline</option>
+                    </select>
+                </div>
+            </div>
+            <div class="visual-demo" id="alignDemo" style="height: 150px;">
+                <div class="flex-item item1">1<br>多行<br>内容</div>
+                <div class="flex-item item2">2</div>
+                <div class="flex-item item3">3<br>更多内容</div>
+            </div>
+        </div>
+        
+        <h2>2. 重点：Flex项目属性详解</h2>
+        
+        <h3>🎯 flex属性详解（重点！）</h3>
+        
+        <div class="flex-property-demo">
+            <h4>flex是三个属性的简写：</h4>
+            <div class="code-block" data-lang="CSS">
+<span class="property">flex</span>: <span class="value">flex-grow</span> <span class="value">flex-shrink</span> <span class="value">flex-basis</span>;
+
+<span class="comment">/* 常见写法 */</span>
+<span class="property">flex</span>: <span class="value">1</span>;        <span class="comment">/* 等同于 flex: 1 1 0% */</span>
+<span class="property">flex</span>: <span class="value">1 1 0</span>;    <span class="comment">/* flex-grow: 1, flex-shrink: 1, flex-basis: 0 */</span>
+<span class="property">flex</span>: <span class="value">auto</span>;     <span class="comment">/* 等同于 flex: 1 1 auto */</span>
+<span class="property">flex</span>: <span class="value">none</span>;     <span class="comment">/* 等同于 flex: 0 0 auto */</span>
+            </div>
+        </div>
+        高级Flex技巧
+        <h3>flex-grow（扩展比例）</h3>
+        <div class="explanation-box">
+            <strong>作用：</strong>定义项目的放大比例，默认为0（不放大）<br>
+            <strong>计算：</strong>剩余空间按照grow值的比例分配给各个项目
+        </div>
+        
+        <div class="demo-container">
+            <h4>flex-grow 示例：</h4>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Item 1 grow:</label>
+                    <input type="number" id="grow1" value="1" min="0" max="5">
+                </div>
+                <div class="control-group">
+                    <label>Item 2 grow:</label>
+                    <input type="number" id="grow2" value="2" min="0" max="5">
+                </div>
+                <div class="control-group">
+                    <label>Item 3 grow:</label>
+                    <input type="number" id="grow3" value="1" min="0" max="5">
+                </div>
+            </div>
+            <div class="visual-demo" id="growDemo">
+                <div class="flex-item item1" id="growItem1">flex-grow: 1</div>
+                <div class="flex-item item2" id="growItem2">flex-grow: 2</div>
+                <div class="flex-item item3" id="growItem3">flex-grow: 1</div>
+            </div>
+        </div>
+        
+        <h3>flex-shrink（收缩比例）</h3>
+        <div class="explanation-box">
+            <strong>作用：</strong>定义项目的缩小比例，默认为1（等比缩小）<br>
+            <strong>计算：</strong>当空间不足时，按照shrink值比例收缩
+        </div>
+        
+        <div class="demo-container">
+            <h4>flex-shrink 示例：</h4>
+            <div style="width: 300px; margin: 0 auto;">
+                <div class="visual-demo" style="width: 100%;">
+                    <div class="flex-item item1" style="flex: 0 1 200px;">shrink: 1 (200px)</div>
+                    <div class="flex-item item2" style="flex: 0 2 200px;">shrink: 2 (200px)</div>
+                    <div class="flex-item item3" style="flex: 0 0 100px;">shrink: 0 (100px)</div>
+                </div>
+            </div>
+            <div class="tip-box">
+                💡 容器宽度300px，项目总宽度500px，超出200px需要收缩<br>
+                • Item1: 收缩 200×1/(1+2) = 67px，实际宽度 133px<br>
+                • Item2: 收缩 200×2/(1+2) = 133px，实际宽度 67px<br>
+                • Item3: 不收缩，保持 100px
+            </div>
+        </div>
+        
+        <h3>flex-basis（基准大小）</h3>
+        <div class="explanation-box">
+            <strong>作用：</strong>定义项目占据主轴空间的基准值，默认为auto<br>
+            <strong>优先级：</strong>flex-basis > width/height > 内容大小
+        </div>
+        
+        <div class="demo-container">
+            <h4>flex-basis 示例：</h4>
+            <div class="visual-demo">
+                <div class="flex-item item1" style="flex: 0 0 100px;">basis: 100px</div>
+                <div class="flex-item item2" style="flex: 0 0 200px;">basis: 200px</div>
+                <div class="flex-item item3" style="flex: 0 0 auto;">basis: auto</div>
+            </div>
+        </div>
+        
+        <h2>3. 常用Flex组合模式</h2>
+        
+        <h3>🔥 经典布局模式</h3>
+        
+        <div class="demo-container">
+            <h4>1. 等分布局 - flex: 1</h4>
+            <div class="code-block" data-lang="CSS">
+.item {
+    <span class="property">flex</span>: <span class="value">1</span>; <span class="comment">/* 等同于 flex: 1 1 0% */</span>
+}
+            </div>
+            <div class="visual-demo">
+                <div class="flex-item item1" style="flex: 1;">项目1</div>
+                <div class="flex-item item2" style="flex: 1;">项目2</div>
+                <div class="flex-item item3" style="flex: 1;">项目3</div>
+            </div>
+        </div>
+        
+        <div class="demo-container">
+            <h4>2. 固定宽度 + 自适应 - flex: 0 0 200px + flex: 1</h4>
+            <div class="code-block" data-lang="CSS">
+.sidebar {
+    <span class="property">flex</span>: <span class="value">0 0 200px</span>; <span class="comment">/* 固定200px，不伸缩 */</span>
+}
+.main {
+    <span class="property">flex</span>: <span class="value">1</span>; <span class="comment">/* 占据剩余空间 */</span>
+}
+            </div>
+            <div class="visual-demo">
+                <div class="flex-item item1" style="flex: 0 0 200px;">侧边栏 (200px)</div>
+                <div class="flex-item item2" style="flex: 1;">主内容区域 (自适应)</div>
+            </div>
+        </div>
+        
+        <div class="demo-container">
+            <h4>3. 按比例分配 - flex: 2 vs flex: 1</h4>
+            <div class="code-block" data-lang="CSS">
+.item1 {
+    <span class="property">flex</span>: <span class="value">2</span>; <span class="comment">/* 占2份 */</span>
+}
+.item2 {
+    <span class="property">flex</span>: <span class="value">1</span>; <span class="comment">/* 占1份 */</span>
+}
+            </div>
+            <div class="visual-demo">
+                <div class="flex-item item1" style="flex: 2;">占2份</div>
+                <div class="flex-item item2" style="flex: 1;">占1份</div>
+            </div>
+        </div>
+        
+        <h2>4. 高级Flex技巧</h2>
+        
+        <h3>align-self（单独对齐）</h3>
+        <div class="demo-container">
+            <div class="controls">
+                <div class="control-group">
+                    <label>Item 2 align-self:</label>
+                    <select id="alignSelf">
+                        <option value="auto">auto (继承)</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="center">center</option>
+                        <option value="baseline">baseline</option>
+                        <option value="stretch">stretch</option>
+                    </select>
+                </div>
+            </div>
+            <div class="visual-demo" id="alignSelfDemo" style="height: 150px; align-items: flex-start;">
+                <div class="flex-item item1">项目1</div>
+                <div class="flex-item item2" id="alignSelfItem">项目2 (align-self)</div>
+                <div class="flex-item item3">项目3</div>
+            </div>
+        </div>
+        
+        <h3>flex-wrap（换行）</h3>
+        <div class="demo-container">
+            <div class="controls">
+                <div class="control-group">
+                    <label>flex-wrap:</label>
+                    <select id="flexWrap">
+                        <option value="nowrap">nowrap (默认)</option>
+                        <option value="wrap">wrap</option>
+                        <option value="wrap-reverse">wrap-reverse</option>
+                    </select>
+                </div>
+            </div>
+            <div class="visual-demo" id="wrapDemo" style="width: 400px;">
+                <div class="flex-item item1" style="flex: 0 0 150px;">150px</div>
+                <div class="flex-item item2" style="flex: 0 0 150px;">150px</div>
+                <div class="flex-item item3" style="flex: 0 0 150px;">150px</div>
+                <div class="flex-item item4" style="flex: 0 0 150px;">150px</div>
+            </div>
+        </div>
+        
+        <h2>5. 实战案例</h2>
+        
+        <div class="demo-container">
+            <h4>导航栏布局</h4>
+            <div class="code-block" data-lang="HTML">
+&lt;nav class="navbar"&gt;
+    &lt;div class="logo"&gt;Logo&lt;/div&gt;
+    &lt;div class="nav-links"&gt;
+        &lt;a href="#"&gt;首页&lt;/a&gt;
+        &lt;a href="#"&gt;产品&lt;/a&gt;
+        &lt;a href="#"&gt;关于&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="actions"&gt;
+        &lt;button&gt;登录&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;
+            </div>
+            
+            <div class="code-block" data-lang="CSS">
+.navbar {
+    <span class="property">display</span>: <span class="value">flex</span>;
+    <span class="property">align-items</span>: <span class="value">center</span>;
+    <span class="property">padding</span>: <span class="value">1rem</span>;
+}
+
+.logo {
+    <span class="property">flex</span>: <span class="value">0 0 auto</span>; <span class="comment">/* 固定大小 */</span>
+}
+
+.nav-links {
+    <span class="property">flex</span>: <span class="value">1</span>; <span class="comment">/* 占据中间空间 */</span>
+    <span class="property">display</span>: <span class="value">flex</span>;
+    <span class="property">justify-content</span>: <span class="value">center</span>;
+    <span class="property">gap</span>: <span class="value">2rem</span>;
+}
+
+.actions {
+    <span class="property">flex</span>: <span class="value">0 0 auto</span>; <span class="comment">/* 固定大小 */</span>
+}
+            </div>
+            
+            <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 8px; display: flex; align-items: center;">
+                <div style="flex: 0 0 auto; font-weight: bold;">🚀 MyApp</div>
+                <div style="flex: 1; display: flex; justify-content: center; gap: 2rem;">
+                    <a href="#" style="color: white; text-decoration: none;">首页</a>
+                    <a href="#" style="color: white; text-decoration: none;">产品</a>
+                    <a href="#" style="color: white; text-decoration: none;">关于</a>
+                </div>
+                <div style="flex: 0 0 auto;">
+                    <button style="background: #3498db; color: white; border: none; padding: 8px 16px; border-radius: 4px;">登录</button>
+                </div>
+            </div>
+        </div>
+        
+        <h2>6. Flex属性速查表</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>属性</th>
+                    <th>值</th>
+                    <th>说明</th>
+                    <th>应用对象</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>display</td>
+                    <td>flex / inline-flex</td>
+                    <td>定义flex容器</td>
+                    <td>容器</td>
+                </tr>
+                <tr>
+                    <td>flex-direction</td>
+                    <td>row / column / row-reverse / column-reverse</td>
+                    <td>主轴方向</td>
+                    <td>容器</td>
+                </tr>
+                <tr>
+                    <td>justify-content</td>
+                    <td>flex-start / center / space-between / space-around / space-evenly</td>
+                    <td>主轴对齐</td>
+                    <td>容器</td>
+                </tr>
+                <tr>
+                    <td>align-items</td>
+                    <td>stretch / flex-start / center / flex-end / baseline</td>
+                    <td>交叉轴对齐</td>
+                    <td>容器</td>
+                </tr>
+                <tr>
+                    <td>flex-wrap</td>
+                    <td>nowrap / wrap / wrap-reverse</td>
+                    <td>是否换行</td>
+                    <td>容器</td>
+                </tr>
+                <tr>
+                    <td>flex</td>
+                    <td>number / auto / none</td>
+                    <td>flex-grow shrink basis简写</td>
+                    <td>项目</td>
+                </tr>
+                <tr>
+                    <td>flex-grow</td>
+                    <td>number (默认0)</td>
+                    <td>扩展比例</td>
+                    <td>项目</td>
+                </tr>
+                <tr>
+                    <td>flex-shrink</td>
+                    <td>number (默认1)</td>
+                    <td>收缩比例</td>
+                    <td>项目</td>
+                </tr>
+                <tr>
+                    <td>flex-basis</td>
+                    <td>length / auto</td>
+                    <td>基准大小</td>
+                    <td>项目</td>
+                </tr>
+                <tr>
+                    <td>align-self</td>
+                    <td>auto / flex-start / center / flex-end / baseline / stretch</td>
+                    <td>单独对齐</td>
+                    <td>项目</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="warning-box">
+            <strong>⚠️ 常见误区：</strong><br>
+            • flex: 1 ≠ width: 100%，flex: 1是按比例分配剩余空间<br>
+            • justify-content作用于主轴，align-items作用于交叉轴<br>
+            • flex-basis的优先级高于width/height<br>
+            • 使用flex-wrap时，align-content用于多行对齐
+        </div>
+        
+        <div class="tip-box">
+            <strong>💡 最佳实践：</strong><br>
+            • 优先使用flex简写属性而不是单独的grow/shrink/basis<br>
+            • 常用组合：flex: 1（等分）、flex: 0 0 auto（固定大小）、flex: none（不伸缩）<br>
+            • 结合gap属性设置间距，比margin更简洁<br>
+            • 移动端布局优先考虑flex，兼容性好且灵活
+        </div>
+    </div>
+
+    <script>
+        // 交互式演示功能
+        const flexDirection = document.getElementById('flexDirection');
+        const directionDemo = document.getElementById('directionDemo');
+        
+        flexDirection.addEventListener('change', function() {
+            directionDemo.style.flexDirection = this.value;
+        });
+        
+        const justifyContent = document.getElementById('justifyContent');
+        const justifyDemo = document.getElementById('justifyDemo');
+        
+        justifyContent.addEventListener('change', function() {
+            justifyDemo.style.justifyContent = this.value;
+        });
+        
+        const alignItems = document.getElementById('alignItems');
+        const alignDemo = document.getElementById('alignDemo');
+        
+        alignItems.addEventListener('change', function() {
+            alignDemo.style.alignItems = this.value;
+        });
+        
+        // flex-wrap
+        const flexWrap = document.getElementById('flexWrap');
+        const wrapDemo = document.getElementById('wrapDemo');
+        
+        flexWrap.addEventListener('change', function() {
+            wrapDemo.style.flexWrap = this.value;
+        });
+        
+        // flex-grow控制
+        const grow1 = document.getElementById('grow1');
+        const grow2 = document.getElementById('grow2');
+        const grow3 = document.getElementById('grow3');
+        const growItem1 = document.getElementById('growItem1');
+        const growItem2 = document.getElementById('growItem2');
+        const growItem3 = document.getElementById('growItem3');
+        
+        function updateGrowValues() {
+            const g1 = grow1.value;
+            const g2 = grow2.value;
+            const g3 = grow3.value;
+            
+            growItem1.style.flexGrow = g1;
+            growItem1.textContent = `flex-grow: ${g1}`;
+            
+            growItem2.style.flexGrow = g2;
+            growItem2.textContent = `flex-grow: ${g2}`;
+            
+            growItem3.style.flexGrow = g3;
+            growItem3.textContent = `flex-grow: ${g3}`;
+        }
+        
+        grow1.addEventListener('input', updateGrowValues);
+        grow2.addEventListener('input', updateGrowValues);
+        grow3.addEventListener('input', updateGrowValues);
+        
+        // 初始化grow值
+        updateGrowValues();
+        
+        // align-self控制
+        const alignSelf = document.getElementById('alignSelf');
+        const alignSelfItem = document.getElementById('alignSelfItem');
+        
+        alignSelf.addEventListener('change', function() {
+            alignSelfItem.style.alignSelf = this.value;
+        });
+        
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置初始状态
+            directionDemo.style.flexDirection = 'row';
+            justifyDemo.style.justifyContent = 'flex-start';
+            alignDemo.style.alignItems = 'stretch';
+            wrapDemo.style.flexWrap = 'nowrap';
+            alignSelfItem.style.alignSelf = 'auto';
+            
+            // 添加一些提示效果
+            const controls = document.querySelectorAll('select, input');
+            controls.forEach(control => {
+                control.addEventListener('focus', function() {
+                    this.style.borderColor = '#4299e1';
+                    this.style.boxShadow = '0 0 0 3px rgba(66, 153, 225, 0.1)';
+                });
+                
+                control.addEventListener('blur', function() {
+                    this.style.borderColor = '#e2e8f0';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
